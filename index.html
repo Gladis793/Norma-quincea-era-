@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avery's Quinceañera ♛</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #170922;
+  color: #f9e8bd;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 18px;
+  background:
+    radial-gradient(ellipse at top, #633b80, transparent 65%),
+    linear-gradient(160deg,#210d35,#12071f);
+}
+
+.frame {
+  max-width: 550px;
+  margin: auto;
+  padding: 40px 22px;
+  border: 2px solid #d8b56d;
+  outline: 1px solid #d8b56d;
+  outline-offset: 6px;
+  min-height: 94vh;
+}
+
+.ornament {
+  color: #e6c77e;
+  font-size: 28px;
+  letter-spacing: 8px;
+}
+
+.top {
+  font-family: Cinzel, serif;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-top: 35px;
+  color: #f1d99d;
+}
+
+.crown {
+  font-size: 45px;
+  margin-top: 25px;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(65px, 16vw, 90px);
+  font-weight: normal;
+  color: #f5d995;
+  margin: 15px 0 0;
+  text-shadow: 0 0 20px #d5a95a66;
+}
+
+.xv {
+  font-family: Cinzel, serif;
+  font-size: 35px;
+  letter-spacing: 12px;
+}
+
+.subtitle {
+  font-family: Cinzel, serif;
+  letter-spacing: 4px;
+  font-size: 13px;
+  color: #e8c982;
+  margin-top: 20px;
+}
+
+.divider {
+  width: 130px;
+  border-top: 1px solid #d9b76f;
+  margin: 27px auto;
+}
+
+.message {
+  font-size: 21px;
+  line-height: 1.6;
+  max-width: 350px;
+  margin: auto;
+}
+
+.date {
+  font-family: Cinzel, serif;
+  font-size: 27px;
+  color: #f5d995;
+  margin: 18px 0;
+}
+
+.details {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.label {
+  font-family: Cinzel, serif;
+  color: #e5c47b;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 24px;
+}
+
+.countdown {
+  font-size: 20px;
+  color: #f5d995;
+  margin: 15px 0;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 30px;
+  border: 1px solid #e5c47b;
+  background: transparent;
+  color: #f9e8bd;
+  font-family: Cinzel, serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.music-note {
+  color: #e5c47b;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.footer {
+  font-family: Cinzel, serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 42px;
+  color: #e5c47b;
+}
+
+.sparkle {
+  color: #f5d995;
+  font-size: 17px;
+  margin: 15px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="page">
+<div class="frame">
+
+<div class="ornament">✧ ❀ ✧</div>
+
+<div class="top">A ROYAL CELEBRATION</div>
+
+<div class="crown">♛</div>
+
+<h1>Avery</h1>
+
+<div class="xv">XV</div>
+
+<div class="subtitle">MIS QUINCE AÑOS</div>
+
+<div class="divider"></div>
+
+<p class="message">
+With the blessing of our families,
+please join us for a magical evening
+as we celebrate a beautiful milestone
+in Avery's life.
+</p>
+
+<div class="sparkle">✧ ♡ ✧</div>
+
+<div class="label">SAVE THE DATE</div>
+
+<div class="date">APRIL 6, 2027</div>
+
+<div class="divider"></div>
+
+<div class="details">
+  <div class="label">TIME</div>
+  To be announced
+
+  <div class="label">VENUE</div>
+  To be announced
+
+  <div class="label">DRESS CODE</div>
+  Formal Attire
+</div>
+
+<div class="divider"></div>
+
+<div class="label">COUNTDOWN TO THE BIG DAY</div>
+
+<div class="countdown" id="countdown">Loading...</div>
+
+<div class="divider"></div>
+
+<div class="label">A LITTLE MUSIC FOR YOU</div>
+
+<button class="button" id="musicButton" onclick="toggleMusic()">
+  ♫ PLAY MUSIC
+</button>
+
+<div class="music-note" id="musicStatus">
+  Tap to hear the royal melody
+</div>
+
+<div class="footer">
+WITH LOVE & GRATITUDE
+</div>
+
+<div class="ornament" style="margin-top:30px">
+✧ ❀ ✧
+</div>
+
+</div>
+</div>
+
+<script>
+const eventDate =
+  new Date("2027-04-06T18:00:00").getTime();
+
+function updateCountdown() {
+  const distance = eventDate - Date.now();
+
+  if (distance <= 0) {
+    document.getElementById("countdown").textContent =
+      "The celebration is here! ♡";
+    return;
+  }
+
+  const days = Math.floor(distance / 86400000);
+  const hours = Math.floor(distance / 3600000) % 24;
+  const minutes = Math.floor(distance / 60000) % 60;
+  const seconds = Math.floor(distance / 1000) % 60;
+
+  document.getElementById("countdown").textContent =
+    `${days} DAYS · ${hours} HRS · ${minutes} MIN · ${seconds} SEC`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Original gentle royal-style chime melody
+let audioContext;
+let musicTimer;
+let playing = false;
+let noteIndex = 0;
+
+const melody = [
+  [523.25, 659.25, 783.99],
+  [587.33, 698.46, 880],
+  [659.25, 783.99, 987.77],
+  [587.33, 698.46, 880],
+  [523.25, 659.25, 783.99],
+  [493.88, 659.25, 783.99],
+  [440, 587.33, 698.46],
+  [523.25, 659.25, 783.99]
+];
+
+function playChord(notes) {
+  notes.forEach((frequency, index) => {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    const now = audioContext.currentTime;
+    const volume = index === 0 ? 0.035 : 0.018;
+
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.2);
+    gain.gain.exponentialRampToValueAtTime(
+      0.001, now + 2.3
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + 2.4);
+  });
+}
+
+function toggleMusic() {
+  const button = document.getElementById("musicButton");
+  const status = document.getElementById("musicStatus");
+
+  if (playing) {
+    clearInterval(musicTimer);
+    playing = false;
+    button.textContent = "♫ PLAY MUSIC";
+    status.textContent = "Music paused";
+    return;
+  }
+
+  if (!audioContext) {
+    audioContext = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+  }
+
+  audioContext.resume().then(() => {
+    playing = true;
+    button.textContent = "Ⅱ PAUSE MUSIC";
+    status.textContent = "Playing your royal melody ♡";
+
+    playChord(melody[noteIndex]);
+    noteIndex = (noteIndex + 1) % melody.length;
+
+    musicTimer = setInterval(() => {
+      playChord(melody[noteIndex]);
+      noteIndex = (noteIndex + 1) % melody.length;
+    }, 2400);
+  });
+}
+</script>
+
+</body>
+</html>
